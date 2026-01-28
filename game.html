@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Catch the Purple</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a0dad, #c77dff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .game {
+      width: 320px;
+      height: 450px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .box {
+      width: 60px;
+      height: 60px;
+      background: #4b0082;
+      position: absolute;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    h2 {
+      margin: 5px 0;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #4b0082;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h2>Catch the Purple 💜</h2>
+  <p>Skor: <span id="score">0</span> | Waktu: <span id="time">20</span>s</p>
+  <button onclick="startGame()">Mulai Game</button>
+  <div class="box" id="box" onclick="hitBox()" style="display:none;"></div>
+</div>
+
+<script>
+  let score = 0;
+  let time = 20;
+  let timer;
+  const box = document.getElementById("box");
+
+  function randomPosition() {
+    const x = Math.random() * 240;
+    const y = Math.random() * 300 + 80;
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+  }
+
+  function hitBox() {
+    score++;
+    document.getElementById("score").innerText = score;
+    randomPosition();
+  }
+
+  function startGame() {
+    score = 0;
+    time = 20;
+    document.getElementById("score").innerText = score;
+    document.getElementById("time").innerText = time;
+    box.style.display = "block";
+    randomPosition();
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+      time--;
+      document.getElementById("time").innerText = time;
+      if (time <= 0) {
+        clearInterval(timer);
+        box.style.display = "none";
+        alert("Game Over! Skor kamu: " + score);
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
